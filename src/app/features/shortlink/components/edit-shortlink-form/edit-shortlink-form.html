@@ -1,0 +1,36 @@
+﻿<section class="sl-card edit-card">
+  <div class="card-head">
+    <div>
+      <p class="eyebrow">Edit</p>
+      <h2>Update long URL</h2>
+      <p class="muted">Make adjustments without losing your short link.</p>
+    </div>
+  </div>
+
+  <form class="form-grid" (ngSubmit)="editShortLink()">
+    <label class="field">
+      <span>Current short link</span>
+      <div class="readonly">{{ selectedShortLink()?.shortLink || '—' }}</div>
+    </label>
+
+    <label class="field">
+      <span>Long URL</span>
+      <input
+        type="url"
+        [formField]="editShortLinkForm.longLink"
+        placeholder="https://example.com/very/long/url"
+      />
+      @if (editShortLinkForm.longLink().touched() && editShortLinkForm.longLink().invalid()) {
+      <ul class="error-list">
+        @for (error of editShortLinkForm.longLink().errors(); track error) {
+          <li>{{ error.message }}</li>
+        }
+      </ul>
+    }
+    </label>
+    <div class="actions">
+      <button type="submit" class="sl-button primary">Save changes</button>
+      <button type="button" class="sl-button ghost" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</section>

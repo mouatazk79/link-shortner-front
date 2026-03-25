@@ -1,0 +1,90 @@
+﻿:host {
+  display: block;
+}
+
+.sl-card {
+  background: var(--sl-card, #ffffff);
+  border-radius: 24px;
+  border: 1px solid var(--sl-stroke, #eadfce);
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(44, 32, 18, 0.12);
+}
+
+.card-head h2 {
+  font-size: 1.5rem;
+  margin: 8px 0 6px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--sl-muted, #6b5f4d);
+}
+
+.muted {
+  color: var(--sl-muted, #6b5f4d);
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--sl-ink, #1d1a16);
+}
+
+.field input {
+  border-radius: 14px;
+  border: 1px solid var(--sl-stroke, #eadfce);
+  padding: 12px 14px;
+  font-size: 1rem;
+  background: #fffaf3;
+}
+
+.readonly {
+  border-radius: 14px;
+  border: 1px solid rgba(234, 223, 206, 0.9);
+  padding: 12px 14px;
+  font-family: 'DM Mono', monospace;
+  background: rgba(42, 157, 143, 0.08);
+  color: #17645c;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sl-button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sl-button.primary {
+  background: var(--sl-accent, #f97316);
+  color: #1d1206;
+  box-shadow: 0 12px 24px rgba(249, 115, 22, 0.28);
+}
+
+.sl-button.ghost {
+  background: #ffffff;
+  border: 1px solid rgba(234, 223, 206, 0.9);
+  color: #2f3a45;
+}
+
+.sl-button:hover {
+  transform: translateY(-1px);
+}

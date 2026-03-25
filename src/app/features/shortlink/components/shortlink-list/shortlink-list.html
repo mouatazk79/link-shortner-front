@@ -1,0 +1,57 @@
+﻿<section class="sl-card list-card">
+  <div class="list-head">
+    <div>
+      <p class="eyebrow">Links</p>
+      <h2>Your Short Links</h2>
+      <p class="muted">Quickly copy, edit, or open your most recent links.</p>
+    </div>
+    <div class="list-controls">
+      <div class="chip">{{ shortLinks().length }} total</div>
+      <div class="head-actions">
+        <button class="sl-button primary" (click)="triggerOpenAddShortLinkForm()">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="list">
+    @for (shortLink of shortLinks(); track $index ?? shortLink.id ?? shortLink.shortLink ?? shortLink.longLink) {
+      <article class="link-row">
+        <div class="link-main">
+          <div class="short-url">
+            <span class="mono">{{ shortLink.shortLink }}</span>
+            <button class="icon-button" title="Copy short link">
+              <span class="icon" aria-hidden="true">Copy</span>
+            </button>
+          </div>
+          <a
+            [href]="shortLink.longLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="long-url"
+          >
+            {{ shortLink.longLink }}
+          </a>
+        </div>
+        <div class="row-actions">
+          <button class="sl-button ghost">Edit</button>
+          <button class="sl-button danger">Delete</button>
+          <a
+            [href]="shortLink.longLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sl-button success"
+          >
+            Go ->
+          </a>
+        </div>
+      </article>
+    }
+
+    <!-- Empty state example -->
+    <!--
+    <div class="empty-state">
+      <p>No short links yet. Add one above to get started.</p>
+    </div>
+    -->
+  </div>
+</section>

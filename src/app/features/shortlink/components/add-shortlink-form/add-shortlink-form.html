@@ -1,0 +1,33 @@
+﻿<section class="sl-card add-card">
+  <div class="card-head">
+    <div>
+      <p class="eyebrow">Create</p>
+      <h2>New Short Link</h2>
+      <p class="muted">Paste a long URL and we will craft a clean, shareable link.</p>
+    </div>
+  </div>
+
+  <form class="form-grid">
+    <label class="field">
+      <span>Long URL</span>
+      <input
+        type="url"
+        [formField]="addShortLinkForm.longLink"
+        placeholder="https://example.com/very/long/url"
+      />
+       @if (addShortLinkForm.longLink().touched() && addShortLinkForm.longLink().invalid()) {
+      <ul class="error-list">
+        @for (error of addShortLinkForm.longLink().errors(); track error) {
+          <li>{{ error.message }}</li>
+        }
+      </ul>
+    }
+      <small>Tip: include UTM tags if you need tracking.</small>
+    </label>
+
+    <button type="submit" class="sl-button primary">
+      Create short link
+      <span class="arrow">-></span>
+    </button>
+  </form>
+</section>

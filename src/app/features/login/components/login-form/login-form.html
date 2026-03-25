@@ -1,0 +1,35 @@
+<div class="login-card">
+  <div class="login-title">
+    <span class="eyebrow">Access</span>
+    <h1>Welcome back</h1>
+    <p class="subhead">Sign in to your account to manage your short links.</p>
+  </div>
+
+  <button (click)="loginWithGoogle()" class="google-btn" type="button">
+    <img
+      src="https://www.svgrepo.com/show/475656/google-color.svg"
+      alt="Google"
+    />
+    Continue with Google
+  </button>
+
+  <div class="divider">
+    <span></span>
+    <p>OR</p>
+    <span></span>
+  </div>
+
+  <form class="login-form">
+    <label class="field">
+      <span>Email</span>
+      <input type="email" placeholder="you@example.com" />
+    </label>
+
+    <button type="submit" class="primary-btn">Sign in</button>
+  </form>
+
+  <p class="footer-note">
+    Don't have an account?
+    <a class="inline-link">Sign up</a>
+  </p>
+</div>

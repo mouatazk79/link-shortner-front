@@ -1,0 +1,21 @@
+<section class="shortlink-page">
+  <div class="page-shell">
+    <div class="content-grid">
+      <div class="stack">
+        <app-shortlink-list [shortLinks]="shortLinksList()" (openAddShortLinkForm)="openAddListForm()"></app-shortlink-list>
+      </div>
+    </div>
+  </div>
+  @if (shortLinksAddFormActive() || shortLinksEditFormActive()) {
+    <div class="form-overlay" role="dialog" aria-modal="true">
+      <div class="form-center">
+        @if (shortLinksAddFormActive()) {
+          <app-add-shortlink-form></app-add-shortlink-form>
+        }
+        @if (shortLinksEditFormActive()) {
+          <app-edit-shortlink-form></app-edit-shortlink-form>
+        }
+      </div>
+    </div>
+  }
+</section>
