@@ -1,0 +1,123 @@
+<section class="dashboard-page">
+  <div class="layout-shell">
+    <div class="sidebar-pane">
+      <app-sidebar></app-sidebar>
+    </div>
+
+    <main class="main-pane px-4 py-8 sm:px-6 lg:px-8">
+      <div class="page-shell mx-auto flex max-w-[1400px] flex-col gap-8">
+
+        <section class="hero-card rounded-4xl bg-linear-to-br from-slate-900 via-slate-950 to-slate-900/90 p-6 shadow-[0_30px_80px_rgba(15,23,42,0.45)] ring-1 ring-white/10 backdrop-blur-xl">
+          <div class="hero-copy">
+            <p class="eyebrow">Dashboard overview</p>
+            <h1>See your link impact at a glance</h1>
+            <p class="subhead">
+              Track clicks, conversions, and top-performing links with a unified view that matches the current app style.
+            </p>
+          </div>
+
+          <div class="hero-pill-grid">
+            <div class="hero-pill">
+              <span class="label">Active links</span>
+              <span class="value">62</span>
+            </div>
+            <div class="hero-pill">
+              <span class="label">Total clicks</span>
+              <span class="value">18.2k</span>
+            </div>
+            <div class="hero-pill">
+              <span class="label">Conversion rate</span>
+              <span class="value">4.8%</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="metric-panel grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="metric-card rounded-4xl bg-slate-900/80 p-6 shadow-[0_25px_70px_rgba(15,23,42,0.35)] ring-1 ring-orange-300/15 backdrop-blur-xl">
+            <p class="metric-title">Shortlinks created</p>
+            <p class="metric-value">124</p>
+            <p class="metric-note">+12% from last month</p>
+          </article>
+          <article class="metric-card rounded-4xl bg-slate-900/80 p-6 shadow-[0_25px_70px_rgba(15,23,42,0.35)] ring-1 ring-orange-300/15 backdrop-blur-xl">
+            <p class="metric-title">Clicks this week</p>
+            <p class="metric-value">5.8k</p>
+            <p class="metric-note">Highest week this quarter</p>
+          </article>
+          <article class="metric-card rounded-4xl bg-slate-900/80 p-6 shadow-[0_25px_70px_rgba(15,23,42,0.35)] ring-1 ring-orange-300/15 backdrop-blur-xl">
+            <p class="metric-title">Top link</p>
+            <p class="metric-value">/go/promo</p>
+            <p class="metric-note">1.4k clicks</p>
+          </article>
+          <article class="metric-card rounded-4xl bg-slate-900/80 p-6 shadow-[0_25px_70px_rgba(15,23,42,0.35)] ring-1 ring-orange-300/15 backdrop-blur-xl">
+            <p class="metric-title">Engagement</p>
+            <p class="metric-value">72%</p>
+            <p class="metric-note">Session completion rate</p>
+          </article>
+        </section>
+
+        <section class="range-panel rounded-4xl bg-slate-900/80 p-5 ring-1 ring-orange-300/15 shadow-lg backdrop-blur-xl">
+          <div class="range-panel-inner">
+            <div>
+              <p class="eyebrow text-orange-200">Traffic timeframe</p>
+              <p class="range-copy">Viewing performance for <span class="range-highlight">Last 7 days</span>.</p>
+            </div>
+
+            <div class="range-buttons">
+              <button type="button" class="range-button active">Today</button>
+              <button type="button" class="range-button">7 days</button>
+              <button type="button" class="range-button">30 days</button>
+              <button type="button" class="range-button">All time</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="dashboard-grid gap-6">
+          <section class="chart-card rounded-4xl bg-slate-900/90 p-6 shadow-[0_25px_70px_rgba(15,23,42,0.35)] ring-1 ring-orange-300/15 backdrop-blur-xl">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Traffic trends</p>
+                <h2>Clicks over time</h2>
+              </div>
+              <span class="badge">Live</span>
+            </div>
+            <div class="chart-placeholder">Line chart placeholder</div>
+          </section>
+
+          <div class="side-cards grid gap-6">
+            <section class="mini-card rounded-4xl bg-slate-900/90 p-6 shadow-[0_25px_70px_rgba(15,23,42,0.35)] ring-1 ring-white/10 backdrop-blur-xl">
+              <p class="eyebrow">Top referrers</p>
+              <ul class="detail-list">
+                <li>Google — 42%</li>
+                <li>Twitter — 18%</li>
+                <li>LinkedIn — 14%</li>
+              </ul>
+            </section>
+            <section class="mini-card rounded-4xl bg-slate-900/90 p-6 shadow-[0_25px_70px_rgba(15,23,42,0.35)] ring-1 ring-white/10 backdrop-blur-xl">
+              <p class="eyebrow">Device split</p>
+              <ul class="detail-list">
+                <li>Desktop — 58%</li>
+                <li>Mobile — 32%</li>
+                <li>Tablet — 10%</li>
+              </ul>
+            </section>
+          </div>
+
+          <section class="activity-card rounded-4xl bg-slate-900/90 p-6 shadow-[0_25px_70px_rgba(15,23,42,0.35)] ring-1 ring-white/10 backdrop-blur-xl">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Recent activity</p>
+                <h2>Latest link events</h2>
+              </div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="activity-time">2m ago</span> <span class="activity-text">/go/winter got 87 clicks</span></li>
+              <li><span class="activity-time">12m ago</span> <span class="activity-text">New link created: /go/launch</span></li>
+              <li><span class="activity-time">45m ago</span> <span class="activity-text">Conversion rate up 6% from yesterday</span></li>
+              <li><span class="activity-time">1h ago</span> <span class="activity-text">Desktop sessions reached 1.2k</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
