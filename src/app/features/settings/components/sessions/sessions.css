@@ -1,0 +1,121 @@
+:host {
+  display: block;
+}
+
+.card {
+  background: white;
+  border: 1px solid #eadfce;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 15px 35px rgba(72, 52, 27, .08);
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  margin: 0;
+  color: #1f1a13;
+  font-size: 1.6rem;
+}
+
+.header p {
+  margin-top: 6px;
+  color: #786a58;
+}
+
+.sessions-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.session {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid #eadfce;
+  background: #fffdf9;
+  padding: 20px;
+  transition: .2s;
+}
+
+.session:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .05);
+}
+
+.device-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #fff1df;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.session h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #1f1a13;
+}
+
+.session span,
+.session p {
+  color: #786a58;
+  margin: 3px 0;
+  font-size: 13px;
+}
+
+.session small {
+  color: #786a58;
+  font-size: 12px;
+}
+
+.current-badge {
+  display: inline-block;
+  margin-top: 6px;
+  color: #ea580c;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.end-btn {
+  margin-top: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #fff3e8;
+  color: #ea580c;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.end-btn:hover {
+  background: #f97316;
+  color: white;
+}
+
+.end-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.end-btn:disabled:hover {
+  background: #fff3e8;
+  color: #ea580c;
+}
+
+@media (max-width: 480px) {
+  .session {
+    flex: 0 0 180px;
+  }
+}

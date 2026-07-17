@@ -1,0 +1,7 @@
+export enum TimelineRange {
+  LAST_WEEK = 'LAST_WEEK',
+  LAST_MONTH = 'LAST_MONTH',
+  LAST_6_MONTHS = 'LAST_6_MONTHS',
+  LAST_YEAR = 'LAST_YEAR',
+  LAST_7_DAYS = "LAST_7_DAYS"
+}

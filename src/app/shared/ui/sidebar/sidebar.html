@@ -1,1 +1,39 @@
-<p>sidebar works!</p>
+<aside class="sidebar" aria-label="Primary">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">SL</div>
+    <div class="brand-text">
+      <span>Shortlinks</span>
+      <small>Workspace</small>
+    </div>
+  </div>
+
+  <nav class="nav-list">
+    @for (item of navItems; track item.label) {
+      <a
+        class="nav-link"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <span class="nav-icon" [class]="'nav-icon ' + item.icon" aria-hidden="true"></span>
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar-spacer"></div>
+
+  <section class="profile-card" aria-label="Profile">
+    <div class="avatar-wrap">
+      @if (profile.photoUrl) {
+        <img [src]="profile.photoUrl" alt="Profile photo" class="avatar-image" />
+      } @else {
+        <div class="avatar-placeholder" aria-hidden="true">+</div>
+      }
+    </div>
+    <div class="profile-copy">
+      <p class="profile-name">{{ profile.name }}</p>
+      <p class="profile-place">{{ profile.location }}</p>
+    </div>
+  </section>
+</aside>

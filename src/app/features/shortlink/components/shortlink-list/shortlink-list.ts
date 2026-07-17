@@ -5,6 +5,7 @@ import { ShortLinkFacade } from '../../application/short-link-facade';
 @Component({
   selector: 'app-shortlink-list',
   imports: [],
+  standalone:true,
   templateUrl: './shortlink-list.html',
   styleUrl: './shortlink-list.css',
 })

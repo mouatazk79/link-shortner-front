@@ -1,20 +1,7 @@
-﻿<section class="sl-card list-card">
-  <div class="list-head">
-    <div>
-      <p class="eyebrow">Links</p>
-      <h2>Your Short Links</h2>
-      <p class="muted">Quickly copy, edit, or open your most recent links.</p>
-    </div>
-    <div class="list-controls">
-      <div class="chip">{{ shortLinks().length }} total</div>
-      <div class="head-actions">
-        <button class="sl-button primary" (click)="triggerOpenAddShortLinkForm()">Create</button>
-      </div>
-    </div>
-  </div>
-
+<section class="sl-card list-card">
   <div class="list">
-    @for (shortLink of shortLinks(); track $index ?? shortLink.id ?? shortLink.shortLink ?? shortLink.longLink) {
+    @if (shortLinks().length!=0) {
+      @for (shortLink of shortLinks(); track $index ?? shortLink.id ?? shortLink.shortLink ?? shortLink.longLink) {
       <article class="link-row">
         <div class="link-main">
           <div class="short-url">
@@ -47,11 +34,17 @@
       </article>
     }
 
-    <!-- Empty state example -->
-    <!--
+    }
+    @else {
+ <!-- Empty state example -->
+    
     <div class="empty-state">
       <p>No short links yet. Add one above to get started.</p>
     </div>
-    -->
+   
+    }
+    
+
+   
   </div>
 </section>

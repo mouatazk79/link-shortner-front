@@ -4,10 +4,12 @@ import { ShortlinkList } from "../../components/shortlink-list/shortlink-list";
 import { EditShortlinkForm } from "../../components/edit-shortlink-form/edit-shortlink-form";
 import { ShortLinkFacade } from '../../application/short-link-facade';
 import { ShortLink } from '../../domain/short-link.model';
+import { Sidebar } from "../../../../shared/ui/sidebar/sidebar";
+import { Header } from "../../../../shared/ui/header/header";
 
 @Component({
   selector: 'app-short-link-page',
-  imports: [AddShortlinkForm, ShortlinkList, EditShortlinkForm],
+  imports: [AddShortlinkForm, ShortlinkList, EditShortlinkForm, Sidebar, Header],
   templateUrl: './short-link-page.html',
   styleUrl: './short-link-page.css',
 })

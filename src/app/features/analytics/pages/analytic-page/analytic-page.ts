@@ -1,0 +1,41 @@
+import { AfterViewInit, Component, computed, inject, viewChild } from '@angular/core';
+import { OsBarChart } from '../../components/os-bar-chart/os-bar-chart';
+import { BrowserBarChart } from "../../components/browser-bar-chart/browser-bar-chart";
+import { StatisticsFacade } from '../../application/statistics-facade';
+import { LineChart } from "../../components/line-chart/line-chart";
+import { TimelineRange } from '../../domain/timelinerange.enum';
+import { ChangeRequest } from '../../../shared-kernel/domain/changerequest.model';
+
+@Component({
+  selector: 'app-analytic-page',
+  standalone: true,
+  imports: [OsBarChart, BrowserBarChart, LineChart],
+  templateUrl: './analytic-page.html',
+  styleUrl: './analytic-page.css',
+})
+export class AnalyticPage implements AfterViewInit{
+  private statisticsFacade=inject(StatisticsFacade);
+  osBarChart= viewChild(OsBarChart);
+  browserBarChart = viewChild(BrowserBarChart);
+  lineChart=viewChild(LineChart);
+  ngAfterViewInit(): void {
+    this.statisticsFacade.osStatsCounts()
+    this.statisticsFacade.browserStatsCounts()
+    this.statisticsFacade.timeLineRangeStatsData(TimelineRange.LAST_7_DAYS)
+    this.osBarChart()?.chartData.set(this.statisticsFacade.osCounts());
+    this.browserBarChart()?.chartData.set(this.statisticsFacade.browserCounts());
+    this.lineChart()?.data.set(this.statisticsFacade.timeLineStats());
+  }
+
+  changeRange(event: ChangeRequest<TimelineRange>){
+     this.statisticsFacade.timeLineRangeStatsData(event.value);
+     this.lineChart()?.data.set(this.statisticsFacade.timeLineStats());
+
+     event.response$.next(true);
+     event.response$.complete();
+  }
+
+
+
+ 
+}

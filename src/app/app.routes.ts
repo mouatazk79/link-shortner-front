@@ -14,10 +14,24 @@ export const routes: Routes = [
     component: ExchangeCode,
   },
   {
-    path: 'shortlinks',
+    path: '',
     loadChildren: () =>
       import('./features/shortlink/short-link.routes')
         .then(m => m.shortLinkRoutes),
+    canActivate: [authGuard],
+  },
+   {
+    path: 'analytics',
+    loadChildren: () =>
+      import('./features/analytics/analytic.routes')
+        .then(m => m.analyticRoutes),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'settings',
+    loadChildren: () =>
+      import('./features/settings/settings.routes')
+        .then(m => m.settingsRoutes),
     canActivate: [authGuard],
   },
   {

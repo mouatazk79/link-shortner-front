@@ -1,0 +1,32 @@
+<div class="w-full max-w-2xl mx-auto p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 font-sans">
+  
+  <div class="mb-6">
+    <h2 class="text-xl font-bold text-slate-800 dark:text-white">Operating System Usage</h2>
+    <p class="text-sm text-slate-500 dark:text-slate-400">Total sessions by platform</p>
+  </div>
+
+  <div class="space-y-5">
+    @for (item of chartData(); track item.value) {
+      <div class="flex flex-col gap-2">
+        <!-- Label and Value -->
+        <div class="flex justify-between items-end text-sm">
+          <span class="font-medium text-slate-700 dark:text-slate-200">
+            {{ item.value }}
+          </span>
+          <span class="font-mono font-semibold text-slate-600 dark:text-slate-300">
+            {{ item.total | number }}
+          </span>
+        </div>
+
+        <!-- The Bar Track -->
+        <div class="w-full h-3 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+          <!-- The Animated Bar -->
+          <div 
+            class="h-full rounded-full bg-linear-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 transition-all duration-1000 ease-out cursor-pointer"
+            [style.width]="getBarWidth(item.total)">
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

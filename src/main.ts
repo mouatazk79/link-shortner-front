@@ -7,6 +7,8 @@ import { ShortLinkRepository } from './app/features/shortlink/domain/short-link.
 import { ShortLinkApi } from './app/features/shortlink/infrastructure/short-link-api';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './app/core/http/interceptors/auth-interceptor';
+import { StatisticsRepository } from './app/features/analytics/domain/statistics.repository';
+import { StatisticsApiService } from './app/features/analytics/infrastructure/statistics-api-service';
 
 bootstrapApplication(App, {
   ...appConfig,
@@ -21,6 +23,10 @@ bootstrapApplication(App, {
      {
       provide: ShortLinkRepository,
       useClass: ShortLinkApi,
+    },
+    {
+      provide: StatisticsRepository,
+      useClass: StatisticsApiService,
     },
   ],
 }).catch(err => console.error(err));
