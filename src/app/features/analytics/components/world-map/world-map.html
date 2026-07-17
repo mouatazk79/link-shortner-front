@@ -1,0 +1,8 @@
+@if (loading()) {
+  <div>Loading map data...</div>
+}
+@if (errorMessage()) {
+  <div class="error">{{ errorMessage() }}</div>
+}
+
+<div #mapContainer class="map-container" [class.hidden]="loading() || errorMessage()"></div>

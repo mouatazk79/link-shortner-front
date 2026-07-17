@@ -5,11 +5,12 @@ import { StatisticsFacade } from '../../application/statistics-facade';
 import { LineChart } from "../../components/line-chart/line-chart";
 import { TimelineRange } from '../../domain/timelinerange.enum';
 import { ChangeRequest } from '../../../shared-kernel/domain/changerequest.model';
+import { WorldMap } from "../../components/world-map/world-map";
 
 @Component({
   selector: 'app-analytic-page',
   standalone: true,
-  imports: [OsBarChart, BrowserBarChart, LineChart],
+  imports: [OsBarChart, BrowserBarChart, LineChart, WorldMap],
   templateUrl: './analytic-page.html',
   styleUrl: './analytic-page.css',
 })
