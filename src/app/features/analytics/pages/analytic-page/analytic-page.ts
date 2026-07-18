@@ -19,19 +19,22 @@ export class AnalyticPage implements AfterViewInit{
   osBarChart= viewChild(OsBarChart);
   browserBarChart = viewChild(BrowserBarChart);
   lineChart=viewChild(LineChart);
+  worldMap=viewChild(WorldMap);
   ngAfterViewInit(): void {
     this.statisticsFacade.osStatsCounts()
     this.statisticsFacade.browserStatsCounts()
     this.statisticsFacade.timeLineRangeStatsData(TimelineRange.LAST_7_DAYS)
+    this.statisticsFacade.countryStatsCounts()
+
     this.osBarChart()?.chartData.set(this.statisticsFacade.osCounts());
     this.browserBarChart()?.chartData.set(this.statisticsFacade.browserCounts());
     this.lineChart()?.data.set(this.statisticsFacade.timeLineStats());
+    this.worldMap()?.stats.set(this.statisticsFacade.countryStats());
   }
 
   changeRange(event: ChangeRequest<TimelineRange>){
      this.statisticsFacade.timeLineRangeStatsData(event.value);
-     this.lineChart()?.data.set(this.statisticsFacade.timeLineStats());
-
+     this.lineChart()?.data.update(this.statisticsFacade.timeLineStats);
      event.response$.next(true);
      event.response$.complete();
   }

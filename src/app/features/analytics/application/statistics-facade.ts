@@ -9,6 +9,7 @@ import { TimelinePoint } from '../domain/timelinepoint.model';
 })
 export class StatisticsFacade {
   private statsRepository=inject(StatisticsRepository);
+
   private readonly _osCounts=signal<ShortLinkStatisticCountDto[]>([]);
   osCounts=this._osCounts.asReadonly();
 
@@ -17,6 +18,9 @@ export class StatisticsFacade {
 
   private readonly _timeLineStats=signal<TimelinePoint[]>([]);
   timeLineStats=this._timeLineStats.asReadonly();
+
+  private readonly _countryStats=signal<ShortLinkStatisticCountDto[]>([]);
+  countryStats=this._countryStats.asReadonly();
 
   osStatsCounts(){
     this.statsRepository.countStats('OS').subscribe(
@@ -29,6 +33,14 @@ export class StatisticsFacade {
     this.statsRepository.countStats('DEVICE').subscribe(
       {
             next: data=> this._browserCounts.set(data)
+      }
+    );
+  }
+
+   countryStatsCounts(){
+    this.statsRepository.countStats('COUNTRY').subscribe(
+      {
+            next: data=> this._countryStats.set(data)
       }
     );
   }

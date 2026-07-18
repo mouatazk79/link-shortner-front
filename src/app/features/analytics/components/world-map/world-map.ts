@@ -29,11 +29,7 @@ export class WorldMap implements OnInit {
     'Russia': 'Russia'
   };
 
-  public stats: ShortLinkStatisticCountDto[] = [
-    { value: 'India', total: 38332521 },
-    { value: 'New Zealand', total: 19651127 },
-    { value: 'Pakistan', total: 3090416 }
-  ];
+  public stats=signal<ShortLinkStatisticCountDto[]>([]);
 
   // Consider hosting this JSON in src/assets instead of relying on a CDN —
   // see note in chat for why that's more robust.
@@ -50,7 +46,7 @@ export class WorldMap implements OnInit {
 
     try {
       const worldTopo = await this.fetchWithTimeout(this.TOPO_URL, this.FETCH_TIMEOUT_MS);
-      this.render(worldTopo, this.stats ?? []);
+      this.render(worldTopo, this.stats ());
       this.loading.set(false);
     } catch (err) {
       console.error('World map failed to load:', err);
